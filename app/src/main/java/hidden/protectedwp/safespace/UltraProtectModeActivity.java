@@ -64,8 +64,8 @@ public class UltraProtectModeActivity extends Activity {
         layout.setGravity(android.view.Gravity.TOP | android.view.Gravity.CENTER_HORIZONTAL);
 
         Switch securitySwitch = new Switch(this);
-        securitySwitch.setText("Enable UltraProtectMode? If you enable this, limit of failed password attempts after screen off or reboot will be set to 1. And if you or hacker open work profile bypassing this app and enter more than 4 symbols of incorrect password, data wil be wiped. Only if you firstly enter ShowApps password, limit will be 3. After disabling this option if now enabled, limit will be 3 too. To change it, open SecuritySettings. Warning: if you pause work profile, after enabling it again, system may ask to unlock it bypassing this app — and if this option enabled and activated (after reboot or screen off), you have only 1 attempt! Also not recommended to launch work profile via system notification or if system ask you to unlock it. Unlock it only via this app notification and by tapping ShowApps&Setup button, entering ShowApps password and only after it: entering system password!");
-        securitySwitch.setTextSize(16);
+        securitySwitch.setText("Enable UltraProtectMode? If you enable this, limit of failed password attempts after screen off or reboot will be set to 1. And if you or hacker open work profile bypassing this app and enter more than 4 symbols of incorrect password, data wil be wiped. Only if you firstly enter ShowApps password, limit will be 3. After disabling this option if now enabled, limit will be 3 too. To change it, open SecuritySettings. Warning: if you pause work profile, after enabling it again, system may ask to unlock it bypassing this app — and if this option enabled and activated (after reboot or screen off), you have only 1 attempt! Also not recommended to launch work profile via system notification or if system ask you to unlock it. Unlock it only via this app notification and by tapping Show Apps button, entering Unlock Password and only after it: entering system password!");
+        securitySwitch.setTextSize(17);
 
         int screenHeight = getResources().getDisplayMetrics().heightPixels;
         int topMargin = (int) (screenHeight * 0.20);
@@ -76,8 +76,30 @@ public class UltraProtectModeActivity extends Activity {
         );
         params.topMargin = topMargin;
         securitySwitch.setLayoutParams(params);
+		         
+        Switch wipeSwitch = new Switch(this);
+        wipeSwitch.setText("Wipe work profile data on any incorrect password entry attempt on primary user lock screen (this feature can't work if app is stopped, work profile is paused, and in safe mode)");
+        wipeSwitch.setTextSize(17);
+
+        LinearLayout.LayoutParams wipeParams = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+        );        
+
+		wipeParams.topMargin = 32;
+		wipeSwitch.setLayoutParams(wipeParams);
+		
+        Context deviceProtectedContext = createDeviceProtectedStorageContext();
+        android.content.SharedPreferences prefs = deviceProtectedContext.getSharedPreferences("prefs", Context.MODE_PRIVATE);
+
+        wipeSwitch.setChecked(prefs.getBoolean("x1337", false));
+
+        wipeSwitch.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            prefs.edit().putBoolean("x1337", isChecked).commit();
+        });
         
         layout.addView(securitySwitch);
+		layout.addView(wipeSwitch);
         setContentView(layout);
 
         DevicePolicyManager dpm = (DevicePolicyManager) getSystemService(Context.DEVICE_POLICY_SERVICE);
