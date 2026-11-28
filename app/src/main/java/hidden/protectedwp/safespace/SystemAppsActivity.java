@@ -56,7 +56,7 @@ public class SystemAppsActivity extends Activity {
         layout.setBackgroundColor(0xFFF5F5F5);
         
         TextView title = new TextView(this);
-        title.setText("System Apps Manager");
+        title.setText("Add System Apps");
         title.setPadding(40, 50, 40, 30);
         title.setTextSize(22);
         title.setTypeface(null, android.graphics.Typeface.BOLD);
