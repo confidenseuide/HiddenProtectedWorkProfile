@@ -106,7 +106,7 @@ public class SecurityActivity extends Activity {
     private void checkState() {
         if (!bfuPrefs.contains("pass_hash")) {
             isSetupMode = true;
-            instructionText.setText("Set Unlock Password (that starts autoconfiguration timer, which includes shows apps). Please use a unique password, different from your system password, so that if it is compromised, an attacker will not have access to other data sections.\n");
+            instructionText.setText("Set Unlock Password (password to show apps). Please set an unique password, different from your other passwords.\n");
             actionButton.setText("Next");
         } else {
             isSetupMode = false;
@@ -123,8 +123,8 @@ public class SecurityActivity extends Activity {
             String hashed = hashPassword(input);
             if (tempMainHash == null) {
                 tempMainHash = hashed;
-                instructionText.setText("Set Duress Password (that wipes data). Please use a unique password, different from your system password, so that if it is compromised, an attacker will not have access to other data sections.\n");
-                actionButton.setText("Finish Setup");
+                instructionText.setText("Set Duress Password (that wipes data). Please set an unique password, different from your other passwords.");
+				actionButton.setText("Finish Setup");
             } else {
                 bfuPrefs.edit()
                         .putString("pass_hash", tempMainHash)
