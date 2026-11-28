@@ -10,7 +10,7 @@
 
     <application
         android:label="HiddenProtectedWorkProfile"
-		android:icon="@drawable/ic_launcher"
+		android:icon="@drawable/icon"
 		android:allowBackup="false"
 		android:debuggable="false"
 		android:largeHeap="true"
