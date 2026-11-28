@@ -6,11 +6,8 @@ public class DestroyActivity extends Activity {
 
     @Override
     protected void onResume() {
-        super.onResume();
-		
-		wipe.wipe(this);	
-			
-	}
-		
-		
+        super.onResume();		
+		wipe.wipe(this);		
+		finish();
+	}				
 }
