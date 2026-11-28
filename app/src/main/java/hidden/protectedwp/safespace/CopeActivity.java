@@ -69,6 +69,12 @@ public class CopeActivity extends Activity {
     b.setBackground(shape);
     }
 
+	@Override
+	protected void onRestart() {
+		super.onRestart();
+		recreate();
+	}
+
 
      private void showCopeOwnerInstruction() {
                                             
@@ -171,7 +177,20 @@ public class CopeActivity extends Activity {
         LinearLayout.LayoutParams boxParams = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         boxParams.setMargins(0, 64, 0, 0);
         buttonBox.setLayoutParams(boxParams);
+		
+		TextView title = new TextView(this);
+		title.setText("Control Panel");
+		title.setTextColor(Color.WHITE);
+		title.setTextSize(22f);
+		title.setTypeface(null, android.graphics.Typeface.BOLD);
+		title.setGravity(Gravity.CENTER);
+		LinearLayout.LayoutParams titleParams = new LinearLayout.LayoutParams(
+        LinearLayout.LayoutParams.MATCH_PARENT,
+        LinearLayout.LayoutParams.WRAP_CONTENT);
+		titleParams.setMargins(0, 0, 0, 24);
+		title.setLayoutParams(titleParams);
 
+		root.addView(title);
         root.addView(text);
         root.addView(buttonBox);
         scrollView.addView(root);
@@ -458,8 +477,7 @@ public class CopeActivity extends Activity {
 
     btnSetWorkPassword.setOnClickListener(v -> {        
             Intent intent = new Intent(DevicePolicyManager.ACTION_SET_NEW_PASSWORD);
-            startActivity(intent);  
-            finish();
+            startActivity(intent);              
     });
 
     buttonBox.addView(btnSetWorkPassword);
@@ -487,9 +505,7 @@ public class CopeActivity extends Activity {
 
 		setPasswordButton.setOnClickListener(view -> {        
         Intent setPasswordIntent = new Intent(this, SecurityActivity.class);
-        startActivity(setPasswordIntent);  
-        finish();
-
+        startActivity(setPasswordIntent);         
 		});
 
 		buttonBox.addView(setPasswordButton);
