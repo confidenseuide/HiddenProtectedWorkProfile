@@ -43,7 +43,7 @@
             android:exported="false"
 			android:launchMode="singleInstance"
 			android:screenOrientation="portrait"
-			android:label="AddSystemApps"
+			android:label="Add System Apps"
 		    android:excludeFromRecents="true">
         </activity>
 
@@ -93,7 +93,7 @@
 			android:showWhenLocked="true"			
 			android:launchMode="singleInstance"
 			android:screenOrientation="portrait"
-			android:label="⁢WipeData🔥"
+			android:label="⁢Wipe Data🔥"
 			android:excludeFromRecents="true">
         </activity>
 		
@@ -101,7 +101,7 @@
             android:exported="false"
 			android:launchMode="singleInstance"
 			android:screenOrientation="portrait"
-			android:label="StartApps"
+			android:label="Start Apps"
 		    android:excludeFromRecents="true">
         </activity>
 
@@ -110,7 +110,6 @@
 		    android:enabled="true"
 			android:directBootAware="true"
 			android:showWhenLocked="true"
-		    android:label="​⁢HiddenProtectedWorkProfile"
 		    android:screenOrientation="portrait"
 		    android:excludeFromRecents="true">		
         </activity>
@@ -121,29 +120,10 @@
 		    android:screenOrientation="portrait"
 		    android:excludeFromRecents="true">
         </activity>
-		
-
-		<activity android:name=".SelectActivity"
-            android:exported="false"
-			android:label="SelectKeyboard"
-			android:enabled="true"
-			android:screenOrientation="portrait"
-			android:launchMode="singleInstance"
-		    android:excludeFromRecents="true">
-        </activity>
-
+			
 		<activity android:name=".DisableActivity"
             android:exported="false"
-			android:label="DisableApps"
-			android:screenOrientation="portrait"
-			android:enabled="true"
-			android:launchMode="singleInstance"
-		    android:excludeFromRecents="true">
-        </activity>
-
-		<activity android:name=".HardwareSettingsActivity"
-            android:exported="false"
-			android:label="SecuritySettings"
+			android:label="Disable Apps"
 			android:screenOrientation="portrait"
 			android:enabled="true"
 			android:launchMode="singleInstance"
@@ -215,7 +195,7 @@
             android:exported="false"
 			android:launchMode="singleInstance"
 			android:screenOrientation="portrait"	
-			android:label="UltraProtectMode"
+			android:label="Ultra Protect Mode"
 		    android:excludeFromRecents="true">        
         </activity>
 
