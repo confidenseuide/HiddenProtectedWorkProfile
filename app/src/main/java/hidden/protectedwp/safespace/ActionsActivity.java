@@ -12,8 +12,8 @@ import java.util.*;
 public class ActionsActivity extends Activity {
 
     private Map<String, String> labelToClass = new LinkedHashMap<>();
-    private static final String CLOSE_APP_LABEL = "CloseApp";
-    private static final String RESET_LABEL = "ShowApps&SetUp";
+    private static final String CLOSE_APP_LABEL = "Close App";
+    private static final String RESET_LABEL = "Show Apps";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {    
@@ -37,7 +37,8 @@ public class ActionsActivity extends Activity {
 		if (um00 != null && !isLocked && um00.isUserUnlocked(android.os.Process.myUserHandle())) {
 		title.setText("What to do?");
 		} else {
-		title.setText("To see all options, apps and unlock profile - use ShowApps&SetUp button.");}
+		title.setText("To see all options and apps use Show Apps button");
+		}
         title.setTextSize(24);
         title.setTypeface(null, Typeface.BOLD);
         title.setTextColor(Color.WHITE);
