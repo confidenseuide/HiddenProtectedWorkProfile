@@ -9,13 +9,11 @@ import java.util.*;
 import android.widget.*;
 import android.view.*;
 import android.view.inputmethod.*;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.Color;
 
 public class MainActivity extends Activity {
 
 	private void showWorkProfileCreatedDialog() {
-    MainActivity.this.createDeviceProtectedStorageContext().getSharedPreferences("prefs", Context.MODE_PRIVATE).edit().putBoolean("AlertAlarm", false).apply();	
+    createDeviceProtectedStorageContext().getSharedPreferences("prefs", Context.MODE_PRIVATE).edit().putBoolean("AlertAlarm", false).apply();	
 	final android.app.Dialog dialog = new android.app.Dialog(this, android.R.style.Theme_NoTitleBar_Fullscreen);
     
     android.view.Window window = dialog.getWindow();
@@ -85,48 +83,6 @@ public class MainActivity extends Activity {
     dialog.show();
 	}
 
-	private void showPasswordPrompt() {
-	if (MainActivity.this.createDeviceProtectedStorageContext().getSharedPreferences("prefs", Context.MODE_PRIVATE).getBoolean("AlertAlarm", false)) {
-		return;}	
-		Context appContext7 = getApplicationContext();
-        Intent actions7 = new Intent(appContext7, CopeActivity.class);
-        actions7.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_MULTIPLE_TASK);
-        appContext7.startActivity(actions7);	    
-	}
-
-	private void setAppsVisibility(final boolean visible) {
-    final DevicePolicyManager dpm = (DevicePolicyManager) getSystemService(Context.DEVICE_POLICY_SERVICE);
-    final ComponentName admin = new ComponentName(this, MyDeviceAdminReceiver.class);
-    final PackageManager pm = getPackageManager();
-
-    if (!dpm.isProfileOwnerApp(getPackageName())) return;
-
-    List<ApplicationInfo> packages = pm.getInstalledApplications(PackageManager.MATCH_UNINSTALLED_PACKAGES);
-
-    for (ApplicationInfo app : packages) {
-        String pkg = app.packageName;
-
-        if (pkg.equals(getPackageName())) {continue;}
-		if (!pm.queryIntentServices(new Intent("android.view.InputMethod").setPackage(pkg), 0).isEmpty()) {continue;}
-		if (getApplicationContext().getSharedPreferences("DisablePrefs", MODE_PRIVATE).getStringSet("disabled_pkgs", Collections.emptySet()).contains(pkg)) continue;
-
-
-        Intent launcherIntent = new Intent(Intent.ACTION_MAIN, null);
-        launcherIntent.addCategory(Intent.CATEGORY_LAUNCHER);
-        launcherIntent.setPackage(pkg);
-
-		List<ResolveInfo> activities = pm.queryIntentActivities(launcherIntent, 
-                PackageManager.MATCH_DISABLED_COMPONENTS | PackageManager.MATCH_UNINSTALLED_PACKAGES);
-
-        if (activities != null && !activities.isEmpty()) {
-            try {
-                dpm.setApplicationHidden(admin, pkg, !visible);
-            } catch (Exception ignored) {
-            }
-        }
-    }
-}
-
 	private void showOnboarding() {
     final android.app.Dialog dialog = new android.app.Dialog(this, android.R.style.Theme_NoTitleBar_Fullscreen);
     android.view.Window window = dialog.getWindow();
@@ -182,13 +138,13 @@ public class MainActivity extends Activity {
     tv.setText("Hello! This is HiddenProtectedWorkProfile app.\n" +
             "This app creates work profile that hide work apps and that will be transferred to BFU state on screen off and that will be destroyed on any USB connection except for simple charging from power brick\n\n" +
             "Just click start -> next -> next ->... to create profile.\n\n" +
-			"Peculiarity: App will be hidden in profile and when others hidden you can't see profile in launcher. To start app in profile use notification. It will be displayed after 3-7 seconds after creating profile.\n\n"+
-		    "When you click on notification, the app starts AUTO-CONFIGURATION TIMER where:\n\n" +
-		    "1. App restricts backup, camera and screenshots in work profile\n"+			
-			"2. Enables and activates the necessary system programs in work profile and allows app installation\n" +
-            "3. Sets unlocking security requirements to help you choose the optimal password length and type (you can set password using SetPassword button)\n"+			   
-			"4. When timer is finished app opens control panel screen where you can manage profile or set a password (by the way, it is also recommended to have a password in your main phone too - to make it even more difficult to access profile)"+			   
-			"\n\nDon't use USB data connection, Type-C headphones, don't charge phone from PC and other phones if you don't want destroy work profile.\nIf you want to use USB for data transfer or debugging (etc.) without destroying profile, just click \"pause work apps\". In other cases, USB protection must be enabled and profile must be enabled. After creating profile please remove work profile button from quick settings bar so that protection cannot be disabled on lock screen. Don't pause work apps without reason. When deleting profile, system may display notification. ​If you want that others can't see it, disable notifications on lock screen.\n\n"+
+			"Peculiarity: App will be hidden in profile and when others hidden you can't see profile in launcher\n\n"+
+		    "Before work profile enabling, this app: \n" +
+            "Disables backup, camera and screenshots in work profile (to protect your privacy)\n"+
+			"Enables some system components (browser, keyboard) and allows app installation\n" +
+            "Sets unlocking security requirements to help you choose the optimal password length and type\n"+
+			"When profile created it opens control panel screen where you can manage profile and set a password (PLEASE, DO IT! YOU NEED A SEPARATE PASSWORD TO ENCRYPT DATA AFTER SCREEN OFF!)\n\n"+			
+			"Don't use USB data connection, Type-C headphones, don't charge phone from PC and other phones if you don't want destroy work profile.\nIf you want to use USB for data transfer or debugging (etc.) without destroying profile, just click \"pause work apps\". In other cases, USB protection must be enabled and profile must be enabled. After creating profile please remove work profile button from quick settings bar so that protection cannot be disabled on lock screen. Don't pause work apps without reason. When deleting profile, system may display notification. ​If you want that others can't see it, disable notifications on lock screen.\n\n"+
 			"WARNING: This app may not work on systems with autostart restrictions, for example, on Xiaomi devices.\n");  
 	
 	scroll.addView(tv);
@@ -228,18 +184,14 @@ public class MainActivity extends Activity {
     dialog.setContentView(root);
     dialog.setCancelable(false);
     dialog.show();
-}
-
+	}
 	
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-		getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
-		super.onCreate(savedInstanceState);
-		final UserManager um = (UserManager) getSystemService(USER_SERVICE);
-		if (MainActivity.this.createDeviceProtectedStorageContext().getSharedPreferences("prefs", Context.MODE_PRIVATE).getBoolean("isDone", false)) {
-		return;}
-        if (um.isUserUnlocked(android.os.Process.myUserHandle())) {
+        super.onCreate(savedInstanceState);
+
 		final DevicePolicyManager dpm = (DevicePolicyManager) getSystemService(Context.DEVICE_POLICY_SERVICE);
+
         final TextView tv = new TextView(this);
         tv.setBackgroundColor(0xFF000000);
         tv.setTextColor(0xFFFFFFFF);
@@ -247,218 +199,29 @@ public class MainActivity extends Activity {
         tv.setGravity(17);
         setContentView(tv);
         getWindow().getDecorView().setSystemUiVisibility(5894);
-        
-        if (dpm.isProfileOwnerApp(getPackageName())) {
-			if (!MainActivity.this.createDeviceProtectedStorageContext().getSharedPreferences("prefs", Context.MODE_PRIVATE).getBoolean("isDoneFS", false)) {
-			ComponentName admin = new ComponentName(this, MyDeviceAdminReceiver.class);
-			dpm.setProfileEnabled(admin);
-			dpm.setProfileName(admin, "Protected WP");}
-        
-            new Handler(Looper.getMainLooper()).post(new Runnable() {
-                int seconds = 10;
-				
-                public void run() {
-                    if (seconds > 0) {
-                        if (seconds == 9) {
-                            background.work.around.Start.RunService(MainActivity.this);
-							Intent intent = new Intent(MainActivity.this, background.work.around.RiderService.class);							
-                            startForegroundService(intent);
-							intent = new Intent(MainActivity.this, WatcherService.class);
-							startForegroundService(intent);							
-                        }
-                        
-                        if (seconds == 8) {
-							  ComponentName admin = new ComponentName(MainActivity.this, MyDeviceAdminReceiver.class);							    							   							    							    
-							  dpm.addUserRestriction(admin, UserManager.DISALLOW_AUTOFILL);																						  
-							  dpm.addUserRestriction(admin, UserManager.DISALLOW_BLUETOOTH_SHARING); 
-							  dpm.setCameraDisabled(admin, true);    
-							  dpm.setBackupServiceEnabled(admin, false);		
-							  dpm.setScreenCaptureDisabled(admin, true);													     							    						
-							    	
-							}
-						
-							if (seconds == 7) {
-							if (MainActivity.this.createDeviceProtectedStorageContext().getSharedPreferences("prefs", Context.MODE_PRIVATE).getBoolean("isAllowed", false)) {
-							MainActivity.this.createDeviceProtectedStorageContext().getSharedPreferences("prefs", Context.MODE_PRIVATE).edit().putBoolean("isAllowed", false).apply();
-							Thread loader777 = new Thread(() -> {   
-							android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_URGENT_DISPLAY);
-							setAppsVisibility(true);
-							});
-							loader777.setPriority(Thread.MAX_PRIORITY);
-							loader777.start();
-						}}
-
-						if (!MainActivity.this.createDeviceProtectedStorageContext().getSharedPreferences("prefs", Context.MODE_PRIVATE).getBoolean("isDoneFS", false)) {
-						if (seconds == 6) {
-							Thread loader = new Thread(() -> {
-								Integer current_int=null;
-								Integer current_circle=null;
-								String current_browser=null;
-								android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_URGENT_DISPLAY);
-								Thread.currentThread().setPriority(Thread.MAX_PRIORITY);
-								ComponentName admin = new ComponentName(MainActivity.this, MyDeviceAdminReceiver.class);
-								PackageManager pm = getPackageManager();
-								
-								int flags = PackageManager.GET_ACTIVITIES | PackageManager.GET_PERMISSIONS | PackageManager.MATCH_UNINSTALLED_PACKAGES; 
-								List<PackageInfo> packages = pm.getInstalledPackages(flags);
-								
-								for (PackageInfo pkg : packages) {
-									String pkgName = pkg.packageName;
-									if (pkgName.equals(getPackageName())) {continue;}     
-									
-									if ((pkg.applicationInfo.flags & ApplicationInfo.FLAG_SYSTEM) != 0) {
-										Intent bIntent = new Intent(Intent.ACTION_VIEW, android.net.Uri.parse("http://"));
-										bIntent.addCategory(Intent.CATEGORY_BROWSABLE);
-										bIntent.setPackage(pkgName);
-										if (pm.queryIntentActivities(bIntent, PackageManager.MATCH_UNINSTALLED_PACKAGES).isEmpty()) {continue;}
-										
-										current_circle = 0;
-										if (pkg.requestedPermissions != null) {
-											for (String perm : pkg.requestedPermissions) {
-												if (perm.equals("android.permission.PACKAGE_USAGE_STATS")){ current_circle += 500;}
-												if (perm.equals("android.permission.MANAGE_EXTERNAL_STORAGE")) {current_circle += 500;}
-												if (perm.equals("android.permission.SYSTEM_ALERT_WINDOW")){ current_circle += 500;}
-												if (perm.equals("android.permission.WRITE_SETTINGS")) {current_circle += 500;}
-												if (perm.equals("android.permission.SEND_SMS") || perm.equals("android.permission.RECEIVE_SMS") || perm.equals("android.permission.READ_SMS")) {current_circle += 500;}
-												if (perm.equals("android.permission.CALL_PHONE") || perm.equals("android.permission.READ_PHONE_STATE")) {current_circle += 500;}
-												if (perm.equals("android.permission.WAKE_LOCK")){ current_circle += 150;}
-												if (perm.contains("TURN_SCREEN_ON") || perm.contains("WAKEUP_DEVICE")) {current_circle += 300; }
-												if (perm.equals("android.permission.CHANGE_WIFI_STATE")){ current_circle += 200;}
-												if (perm.equals("com.android.alarm.permission.SET_ALARM")) {current_circle += 200;}
-												if (perm.equals("android.permission.SCHEDULE_EXACT_ALARM")) {current_circle += 200;}
-											}
-										}
-										if (current_int == null) {
-											current_int = current_circle;
-											current_browser = pkgName;}
-										if (current_circle < current_int) {
-											current_int= current_circle;
-											current_browser = pkgName;}
-									}
-								}
-								try {
-									if (current_browser != null) {
-										getSharedPreferences("added_system_apps", MODE_PRIVATE).edit().putBoolean(current_browser, true).apply();
-										dpm.enableSystemApp(admin, current_browser);}
-								} catch (Throwable t) {}        
-							});
-							loader.start();
-						}
-						
-						if (seconds == 5) {
-						dpm.clearUserRestriction(new ComponentName(MainActivity.this, MyDeviceAdminReceiver.class), UserManager.DISALLOW_INSTALL_UNKNOWN_SOURCES);	
-						dpm.clearUserRestriction(new ComponentName(MainActivity.this, MyDeviceAdminReceiver.class), UserManager.DISALLOW_INSTALL_APPS);		
-						dpm.clearUserRestriction(new ComponentName(MainActivity.this, MyDeviceAdminReceiver.class), UserManager.DISALLOW_UNINSTALL_APPS);					
-						dpm.clearUserRestriction(new ComponentName(MainActivity.this, MyDeviceAdminReceiver.class), UserManager.DISALLOW_MODIFY_ACCOUNTS);	
-						}
-
-
-						if (seconds == 4) {
-							ComponentName adminComponent = new ComponentName(MainActivity.this, MyDeviceAdminReceiver.class);
-							dpm.setPasswordQuality(adminComponent, DevicePolicyManager.PASSWORD_QUALITY_COMPLEX);
-							dpm.setPasswordMinimumLength(adminComponent, 15);
-							dpm.setKeyguardDisabledFeatures(adminComponent, DevicePolicyManager.KEYGUARD_DISABLE_BIOMETRICS | DevicePolicyManager.KEYGUARD_DISABLE_TRUST_AGENTS);											
-						}
-						
-						if (seconds == 3) {
-							Thread loader = new Thread(() -> {
-								InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
-								PackageManager pm = getPackageManager();
-								ComponentName admin = new ComponentName(MainActivity.this, MyDeviceAdminReceiver.class);
-								SharedPreferences p = getSharedPreferences("HiderPrefs", MODE_PRIVATE);
-								
-								Set<String> allPackages = new HashSet<>();
-								List<InputMethodInfo> enabledImes = imm.getInputMethodList();
-								for (InputMethodInfo imi : enabledImes) {
-									allPackages.add(imi.getPackageName());}
-								
-								Set<String> previouslyHidden = p.getStringSet("hidden_pkgs", new HashSet<>());
-								allPackages.addAll(previouslyHidden);
-								
-								String current_keyboard = null;
-								Integer current_int = null;
-								
-								for (String pkgName : allPackages) {
-									try {
-										PackageInfo pkg = pm.getPackageInfo(pkgName, PackageManager.GET_SERVICES | PackageManager.GET_PERMISSIONS);
-										int current_circle = 0;
-										boolean hasMainIme = false;
-										for (InputMethodInfo imi : enabledImes) {
-											if (imi.getPackageName().equals(pkgName)) {
-												if (imi.getSubtypeCount() == 0) { hasMainIme = true; break; }
-												for (int i = 0; i < imi.getSubtypeCount(); i++) {
-													if (!imi.getSubtypeAt(i).isAuxiliary()) { hasMainIme = true; break; }
-												}}
-											if (hasMainIme) { break; }}
-										if (!hasMainIme) { current_circle += 30000; }
-										if (pkg.requestedPermissions != null) {
-											for (String perm : pkg.requestedPermissions) {
-												if (perm.equals("android.permission.AUTHENTICATE_ACCOUNTS")) current_circle += 500;
-												if (perm.equals("android.permission.MANAGE_ACCOUNTS")) current_circle += 500;
-												if (perm.equals("android.permission.USE_CREDENTIALS")) current_circle += 500;
-												if (perm.equals("android.permission.READ_PROFILE")) current_circle += 500;
-												if (perm.equals("android.permission.POST_NOTIFICATIONS")) current_circle += 500;
-												if (perm.equals("android.permission.ACCESS_WIFI_STATE")) current_circle += 500;
-												if (perm.equals("android.permission.BLUETOOTH_CONNECT")) current_circle += 500;
-												if (perm.equals("com.google.android.c2dm.permission.RECEIVE")) current_circle += 500;
-												if (perm.equals("com.google.android.gms.permission.AD_ID")) current_circle += 500;
-												if (perm.equals("com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE")) current_circle += 500;
-											}}
-										if (current_int == null || current_circle < current_int) {
-											current_int = current_circle;
-											current_keyboard = pkgName;
-										}} catch (Throwable t) {}
-								}
-								if (current_keyboard != null) {
-									Set<String> nowHidden = new HashSet<>();
-									dpm.setApplicationHidden(admin, current_keyboard, false);
-									dpm.setPackagesSuspended(admin, new String[]{current_keyboard}, false);
-									
-									for (String pkg : allPackages) {
-										if (!pkg.equals(current_keyboard)) {
-											dpm.setApplicationHidden(admin, pkg, true);
-											dpm.setPackagesSuspended(admin, new String[]{pkg}, true);
-											nowHidden.add(pkg);
-										}}
-									p.edit().putStringSet("hidden_pkgs", nowHidden).apply();
-									}
-							});
-							loader.start();
-						}}
-
-                        tv.setText(String.valueOf(seconds--));
-                        new Handler(Looper.getMainLooper()).postDelayed(this, 1000);
-                    } else {
-						MainActivity.this.createDeviceProtectedStorageContext().getSharedPreferences("prefs", Context.MODE_PRIVATE).edit().putBoolean("isDone", true).commit();
-						MainActivity.this.createDeviceProtectedStorageContext().getSharedPreferences("prefs", Context.MODE_PRIVATE).edit().putBoolean("isDoneFS", true).commit();
-					    getPackageManager().setComponentEnabledSetting(new ComponentName(MainActivity.this, getPackageName() + ".LauncherAlias"), PackageManager.COMPONENT_ENABLED_STATE_DISABLED,PackageManager.DONT_KILL_APP);        
-						showPasswordPrompt();						
-                    }
-                }
-            });
-        return;
-        } else {
-            if (hasWorkProfile()) {
-                launchWorkProfileDelayed();
-            } else {
-				showOnboarding();
-				
-			}
+                
+		if (!dpm.isProfileOwnerApp(getPackageName())) {			 
+            if (!hasWorkProfile()) {
+                showOnboarding();	
+            }
         }
-    }}
+    }
+
+	@Override
+	protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+	if (requestCode == 100 && resultCode == Activity.RESULT_OK) {        
+		createDeviceProtectedStorageContext().getSharedPreferences("prefs", Context.MODE_PRIVATE).edit().putBoolean("AlertAlarm", true).apply();									
+	}}
 
     @Override
     protected void onResume() {
         super.onResume();
+        
+		KeyguardManager keyguardManager = (KeyguardManager) getSystemService(Context.KEYGUARD_SERVICE);        
+		if (keyguardManager != null && keyguardManager.isKeyguardLocked()) finish();    
+				
+		if (!isWorkProfileContext() && createDeviceProtectedStorageContext().getSharedPreferences("prefs", Context.MODE_PRIVATE).getBoolean("AlertAlarm", false)) showWorkProfileCreatedDialog();		
 
-		if (!isWorkProfileContext()) {
-		if (MainActivity.this.createDeviceProtectedStorageContext().getSharedPreferences("prefs", Context.MODE_PRIVATE).getBoolean("AlertAlarm", false)) {
-		showWorkProfileCreatedDialog();}}
-
-        if (!isWorkProfileContext() && hasWorkProfile()) {
-            launchWorkProfileDelayed();
-		}
-		getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
 		getWindow().getDecorView().setKeepScreenOn(true);
         getWindow().getDecorView().setSystemUiVisibility(
 			View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
@@ -468,27 +231,23 @@ public class MainActivity extends Activity {
 			| View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
 			| View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
         );
-		if (isWorkProfileContext()) {
-		if (MainActivity.this.createDeviceProtectedStorageContext().getSharedPreferences("prefs", Context.MODE_PRIVATE).getBoolean("isDone", false)) {
-					Context appContext1 = getApplicationContext();
-					Intent actions1 = new Intent(appContext1, ActionsActivity.class);
-					actions1.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_MULTIPLE_TASK);
-					appContext1.startActivity(actions1);
-		} 
-	
+		if (isWorkProfileContext() && !createDeviceProtectedStorageContext().getSharedPreferences("prefs", Context.MODE_PRIVATE).getBoolean("isDoneFS", false)) {
+			DevicePolicyManager dpm = (DevicePolicyManager) getSystemService(Context.DEVICE_POLICY_SERVICE);
+			ComponentName admin = new ComponentName(this, MyDeviceAdminReceiver.class);  
+	        dpm.setProfileEnabled(admin);				
+			Context appContext = getApplicationContext();
+			Intent actions = new Intent(appContext, CopeActivity.class);
+			actions.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_MULTIPLE_TASK);
+			appContext.startActivity(actions);		
+			createDeviceProtectedStorageContext().getSharedPreferences("prefs", Context.MODE_PRIVATE).edit().putBoolean("isDoneFS", true).commit();					   
+		} else if (isWorkProfileContext()) {
+			Context appContext = getApplicationContext();
+			Intent actions = new Intent(appContext, ActionsActivity.class);
+			actions.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_MULTIPLE_TASK);
+			appContext.startActivity(actions);
 		}
     }
 
-	@Override
-	protected void onActivityResult(int requestCode, int resultCode, Intent data) {
-	if (requestCode == 100 && resultCode == Activity.RESULT_OK) {
-        
-		MainActivity.this.createDeviceProtectedStorageContext().getSharedPreferences("prefs", Context.MODE_PRIVATE).edit().putBoolean("AlertAlarm", true).apply();						
-			
-	}}
-
-	@Override
-	public void onBackPressed() {}
 
     private boolean isWorkProfileContext() {
         DevicePolicyManager dpm = (DevicePolicyManager) getSystemService(Context.DEVICE_POLICY_SERVICE);
@@ -516,27 +275,4 @@ public class MainActivity extends Activity {
     }
     return false;
 	}
-
-    private void launchWorkProfileDelayed() {
-
-		
-            LauncherApps launcherApps = (LauncherApps) getSystemService(Context.LAUNCHER_APPS_SERVICE);
-            UserManager userManager = (UserManager) getSystemService(Context.USER_SERVICE);
-            
-            if (launcherApps != null && userManager != null) {
-                List<UserHandle> profiles = userManager.getUserProfiles();
-                for (UserHandle profile : profiles) {
-                   if (userManager.getSerialNumberForUser(profile) != 0) {
-                        try {
-						launcherApps.startMainActivity(
-                            new ComponentName(getPackageName(), getPackageName()+".LauncherAlias"), 
-                            profile, null, null
-                        );						
-						} catch (Throwable e) {}                        
-                    }
-                }
-				finish();
-            }
-}
-
 }
