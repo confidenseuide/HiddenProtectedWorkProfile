@@ -203,6 +203,7 @@ public class CopeActivity extends Activity {
 
 
     private void renderMainSettingsMenu() {
+	render("");
     buttonBox.removeAllViews();
 
     DevicePolicyManager dpm = (DevicePolicyManager) getSystemService(Context.DEVICE_POLICY_SERVICE);
@@ -451,13 +452,30 @@ public class CopeActivity extends Activity {
     });
 
     buttonBox.addView(frpSwitch);
+	
+	CheckBox cbShare = new CheckBox(this);
+	cbShare.setText(isEn()
+        ? "Disallow sharing from personal to work profile"
+        : "Запретить передачу файлов из личного профиля в рабочий");
+	cbShare.setTextColor(Color.WHITE);
+	cbShare.setTextSize(15f);
 
+	Bundle shareRestrictions = dpm.getUserRestrictions(adminName);
+	boolean shareDisabled = shareRestrictions != null && shareRestrictions.getBoolean(UserManager.DISALLOW_SHARE_INTO_MANAGED_PROFILE, false);
+	cbShare.setChecked(shareDisabled);
+
+	cbShare.setOnClickListener(v -> {
+    if (cbShare.isChecked()) {
+        dpm.addUserRestriction(adminName, UserManager.DISALLOW_SHARE_INTO_MANAGED_PROFILE);
+    } else {
+        dpm.clearUserRestriction(adminName, UserManager.DISALLOW_SHARE_INTO_MANAGED_PROFILE);
+    }});
+
+	buttonBox.addView(cbShare);
     
     Button btnSetWorkPassword = new Button(this);
-    btnSetWorkPassword.setText(
-        isEn() ? "Set password for work profile"
-               : "Установить пароль для рабочего профиля"
-    );
+    btnSetWorkPassword.setText(isEn() ? "Set password for work profile"
+               : "Установить пароль для рабочего профиля");
 
     GradientDrawable shape = new GradientDrawable();
     shape.setShape(GradientDrawable.RECTANGLE);
