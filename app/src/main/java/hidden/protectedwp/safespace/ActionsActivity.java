@@ -73,7 +73,11 @@ public class ActionsActivity extends Activity {
                 startActivity(home);
             } else if (label.equals(RESET_LABEL)) {
                 unlock();
-            } else {
+            } else if ("OPEN_USER_APPS".equals(className)) {
+                try {
+                    startActivity(new Intent(getPackageName() + ".OPEN_USER_APPS"));
+                } catch (Exception ignored) {}
+			} else {
                 try {
                     Intent i = new Intent();
                     i.setComponent(new ComponentName(getPackageName(), className));
@@ -112,6 +116,14 @@ public class ActionsActivity extends Activity {
                     }
                 }
                 labelToClass.put(label, info.name);
+				if (info.name.equals(SystemAppsActivity.class.getName())) {
+					for (ResolveInfo r : pm.queryIntentActivities(new Intent(getPackageName() + ".OPEN_USER_APPS"), 0)) {
+						if (!r.activityInfo.packageName.equals(getPackageName())) { 
+							labelToClass.put("Clone User Apps", "OPEN_USER_APPS"); 
+							break; 
+						}
+					}
+				}
             }
         } catch (Exception ignored) {}
     }
