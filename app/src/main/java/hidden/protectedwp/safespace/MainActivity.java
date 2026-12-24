@@ -19,8 +19,8 @@ public class MainActivity extends Activity {
     android.view.Window window = dialog.getWindow();
     if (window != null) {
         
-        //window.addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
-        //window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        window.addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
+        window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         
         window.getDecorView().setSystemUiVisibility(
                 android.view.View.SYSTEM_UI_FLAG_LAYOUT_STABLE
@@ -87,7 +87,7 @@ public class MainActivity extends Activity {
     final android.app.Dialog dialog = new android.app.Dialog(this, android.R.style.Theme_NoTitleBar_Fullscreen);
     android.view.Window window = dialog.getWindow();
     if (window != null) {
-		window.addFlags(WindowManager.LayoutParams.FLAG_SECURE); 
+		//window.addFlags(WindowManager.LayoutParams.FLAG_SECURE); 
         window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
                 | android.view.WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON);
         
