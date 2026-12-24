@@ -141,7 +141,7 @@ public class MainActivity extends Activity {
 			"Peculiarity: App will be hidden in profile and when others hidden you can't see profile in launcher\n\n"+
 		    "Before work profile enabling, this app:\n\n" +
             "1. Disables backup, camera and screenshots in work profile (to protect your privacy)\n"+
-			"2. Enables some system components (browser, keyboard) and allows app installation\n\n" +
+			"2. Enables some system components (browser, keyboard) and allows app installation\n" +
             "3. Sets unlocking security requirements to help you choose the optimal password length and type\n"+
 			"When profile created it opens control panel screen where you can manage profile and set a password\n\n"+			
 			"Don't use USB data connection, Type-C headphones, don't charge phone from PC and other phones if you don't want destroy profile.\n\nIf you want to use USB for data transfer or debugging (etc.) without destroying profile, just click \"pause work apps\". In other cases, USB protection must be enabled and profile must be enabled. After creating profile please remove work profile button from quick settings bar so that protection cannot be disabled on lock screen.\n\nDon't pause work apps without reason. When deleting profile, system may display notification. ​If you want that others can't see it, disable notifications on lock screen.\n\n"+
