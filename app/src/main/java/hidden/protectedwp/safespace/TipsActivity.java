@@ -1,4 +1,4 @@
-package hidden.protectedwp.safespace;
+package protectedwp.safespace;
 
 import android.app.Activity;
 import android.widget.Toast;
@@ -135,8 +135,8 @@ public class TipsActivity extends Activity {
 
     private String getTextTip2() {
         return isRussian 
-            ? "2. Не используйте биометрическую разблокировку. Только пароль. Никаких отпечатков и лица. Их могут использовать для разблокировки против вашей воли. Пароль тоже могут если окажут давление, но это сделать сложнее. Чтобы защититься от подобного настройте \"Duress Password\", это функция которая поможет вам стереть данные введя фейковый пароль на том же экране блокировки. Она есть в операционной системе GrapheneOS (GrapheneOS.org), а также в приложениях SecureSimpleKeyboard и DuressUltimate: github.com/SecureSimpleKeyboard и github.com/pofesk0/DuressUltimate"
-            : "2. Do not use biometric unlock. Only a password. No fingerprints or face. They can be used to unlock the device against your will. A password too in case of pressure on you, but this is harder. To protect yourself aganist such situations, set up a \"Duress Password\". This is a feature that will help you wipe data by entering a fake password on the same lock screen. It is available in the GrapheneOS operating system (GrapheneOS.org), and also in the SecureSimpleKeyboard and DuressUltimate apps: github.com/SecureSimpleKeyboard and github.com/pofesk0/DuressUltimate";
+            ? "2. Не используйте биометрическую разблокировку. Только пароль. Никаких отпечатков и лица. Их могут использовать для разблокировки против вашей воли. Пароль тоже могут если окажут давление, но это сделать сложнее. Чтобы защититься от подобного настройте \"Duress Password\", это функция которая поможет вам стереть данные введя фейковый пароль на том же экране блокировки. Она есть в операционной системе GrapheneOS (GrapheneOS.org), а также в приложении SecureSimpleKeyboard: https://github.com/SecureSimpleKeyboard/"
+            : "2. Do not use biometric unlock. Only a password. No fingerprints or face. They can be used to unlock the device against your will. A password too in case of pressure on you, but this is harder. To protect yourself aganist such situations, set up a \"Duress Password\". This is a feature that will help you wipe data by entering a fake password on the same lock screen. It is available in the GrapheneOS operating system (GrapheneOS.org), and also in the SecureSimpleKeyboard app: https://github.com/SecureSimpleKeyboard/";
 	}
 
     private String getTextTip3() {
