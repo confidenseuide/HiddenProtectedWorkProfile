@@ -20,7 +20,7 @@ public class MainActivity extends Activity {
     if (window != null) {
         
         window.addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
-        window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        //window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         
         window.getDecorView().setSystemUiVisibility(
                 android.view.View.SYSTEM_UI_FLAG_LAYOUT_STABLE
@@ -139,12 +139,12 @@ public class MainActivity extends Activity {
             "This app creates work profile that hide work apps and that will be transferred to BFU state on screen off and that will be destroyed on any USB connection except for simple charging from power brick\n\n" +
             "Just click start -> next -> next ->... to create profile.\n\n" +
 			"Peculiarity: App will be hidden in profile and when others hidden you can't see profile in launcher\n\n"+
-		    "Before work profile enabling, this app: \n" +
-            "Disables backup, camera and screenshots in work profile (to protect your privacy)\n"+
-			"Enables some system components (browser, keyboard) and allows app installation\n" +
-            "Sets unlocking security requirements to help you choose the optimal password length and type\n"+
-			"When profile created it opens control panel screen where you can manage profile and set a password (PLEASE, DO IT! YOU NEED A SEPARATE PASSWORD TO ENCRYPT DATA AFTER SCREEN OFF!)\n\n"+			
-			"Don't use USB data connection, Type-C headphones, don't charge phone from PC and other phones if you don't want destroy work profile.\nIf you want to use USB for data transfer or debugging (etc.) without destroying profile, just click \"pause work apps\". In other cases, USB protection must be enabled and profile must be enabled. After creating profile please remove work profile button from quick settings bar so that protection cannot be disabled on lock screen. Don't pause work apps without reason. When deleting profile, system may display notification. ​If you want that others can't see it, disable notifications on lock screen.\n\n"+
+		    "Before work profile enabling, this app:\n\n" +
+            "1. Disables backup, camera and screenshots in work profile (to protect your privacy)\n"+
+			"2. Enables some system components (browser, keyboard) and allows app installation\n\n" +
+            "3. Sets unlocking security requirements to help you choose the optimal password length and type\n"+
+			"When profile created it opens control panel screen where you can manage profile and set a password\n\n"+			
+			"Don't use USB data connection, Type-C headphones, don't charge phone from PC and other phones if you don't want destroy profile.\n\nIf you want to use USB for data transfer or debugging (etc.) without destroying profile, just click \"pause work apps\". In other cases, USB protection must be enabled and profile must be enabled. After creating profile please remove work profile button from quick settings bar so that protection cannot be disabled on lock screen.\n\nDon't pause work apps without reason. When deleting profile, system may display notification. ​If you want that others can't see it, disable notifications on lock screen.\n\n"+
 			"WARNING: This app may not work on systems with autostart restrictions, for example, on Xiaomi devices.\n");  
 	
 	scroll.addView(tv);
