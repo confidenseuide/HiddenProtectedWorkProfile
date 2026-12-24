@@ -159,6 +159,27 @@ public class CopeActivity extends Activity {
         super.onCreate(b);        
         requestWindowFeature(Window.FEATURE_NO_TITLE);
 
+		if (getSystemService(DevicePolicyManager.class).isUsingUnifiedPassword(new ComponentName(this, MyDeviceAdminReceiver.class))) {
+    
+		AlertDialog dialog = new AlertDialog.Builder(this)
+        .setMessage("You need set password to encrypt profile data on screen off. Do not use your current screen lock password.")
+        .setCancelable(false)
+		.setPositiveButton("OK", (d, which) -> {
+            startActivity(new Intent(DevicePolicyManager.ACTION_SET_NEW_PASSWORD));
+        })
+        .create();
+
+		Window window = dialog.getWindow();
+		if (window != null) {			
+			window.addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+			WindowManager.LayoutParams lp = window.getAttributes();
+			lp.gravity = Gravity.CENTER;
+			lp.y = 0;
+			window.setAttributes(lp);
+		}
+		dialog.show();
+		}
+
         ScrollView scrollView = new ScrollView(this);
         scrollView.setFillViewport(true);
         LinearLayout root = new LinearLayout(this);
