@@ -14,8 +14,8 @@ defaultConfig {
     applicationId "hidden.protectedwp.safespace"  
     minSdk 30
     targetSdk 37
-    versionCode 98
-    versionName "98.0"  
+    versionCode 99
+    versionName "99.0"  
 }  
 
 buildTypes {  
