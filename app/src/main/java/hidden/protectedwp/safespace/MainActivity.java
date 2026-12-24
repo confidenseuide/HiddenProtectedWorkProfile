@@ -19,7 +19,7 @@ public class MainActivity extends Activity {
     android.view.Window window = dialog.getWindow();
     if (window != null) {
         
-        window.addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
+        //window.addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
         //window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         
         window.getDecorView().setSystemUiVisibility(
